@@ -1,0 +1,24 @@
+<h2>Get Employee by ID</h2>
+
+<form (ngSubmit)="searchEmployee()" #searchForm="ngForm">
+  <input
+    type="number"
+    name="employeeId"
+    [(ngModel)]="employeeId"
+    placeholder="Enter Employee ID"
+    required
+  />
+  <button type="submit">Search</button>
+</form>
+
+<hr />
+
+<p *ngIf="error">{{error}}</p>
+
+<div *ngIf="employee">
+    <p><strong>ID:</strong>{{employee.id}}</p>
+    <p><strong>Name:</strong> {{ employee.name }}</p>
+    <p><strong>Email:</strong> {{ employee.email }}</p>
+    <p><strong>Department:</strong> {{ employee.department }}</p>
+    <p><strong>Salary:</strong> {{ employee.salary }}</p>
+</div>

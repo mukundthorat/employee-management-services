@@ -1,0 +1,36 @@
+<h2>Employees List</h2>
+
+<p *ngIf="loading">Loading Employees</p>
+<p *ngIf="error">{{error}}</p>
+
+<table *ngIf="!loading && employees.length" border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Salary</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let emp of employees">
+            <td>{{emp.id}}</td>
+            <td>{{emp.name}}</td>
+            <td>{{emp.email}}</td>
+            <td>{{emp.department}}</td>
+            <td>{{emp.salary}}</td>
+            <td>
+                <button (click)="editEmployee(emp.id)">
+          Edit
+                </button>
+            </td>
+            
+            
+        </tr>
+    </tbody>
+
+</table>
+
+<p *ngIf="!loading && !employees.length">No Employees found.</p>

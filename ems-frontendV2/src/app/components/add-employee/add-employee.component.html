@@ -1,0 +1,25 @@
+<h2>Add Employee</h2>
+
+<form (ngSubmit)="onSubmit()" #empForm="ngForm">
+
+    <label>Name</label><br/>
+    <input type="text" name="name" [(ngModel)]="employee.name" required/>
+    <br/><br/>
+
+    <label>Email</label><br/>
+    <input type="email" name="email" [(ngModel)]="employee.email" required/>
+    <br/><br/>
+
+    <label>Department</label><br />
+    <input type="text" name="department" [(ngModel)]="employee.department" />
+    <br /><br />
+
+    <label>Salary</label><br />
+    <input type="number" name="salary" [(ngModel)]="employee.salary" />
+    <br /><br />
+
+
+    <button type="submit" [disabled]="empForm.invalid">
+        Add Employee
+    </button>
+</form>
